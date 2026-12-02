@@ -1,0 +1,7 @@
+# Raw CSVs too large for GitHub; parquet equivalents are tracked instead
+combine_tracking.csv
+game_tracking_2023.csv
+game_tracking_2024.csv
+game_tracking_2025.csv
+player_play.csv
+.DS_Store
