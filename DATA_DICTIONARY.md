@@ -42,8 +42,25 @@ Official anthropometric measurements, standardized physical testing splits, and 
 | ngs_college_production_score | float64 | Next Gen Stats college production score based on college stats. |
 | ngs_final_score | float64 | Next Gen Stats overall prospect score combining athleticism and college production. |
 
-## combine_tracking.csv — File 3
-(No schema PNG provided; high-frequency optical tracking data from Combine drills, same general shape as game_tracking files.)
+## combine_tracking.parquet — File 3
+High-frequency optical tracking frames from NFL Scouting Combine drills (10 Hz, sampled every 0.10s).
+
+| Column | Type | Description |
+|---|---|---|
+| draft_year | int64 | Year of Combine testing (2023, 2024, 2025). |
+| event_id | str | Unique identifier linking all tracking frames within a single continuous drill attempt. |
+| nfl_id | int64/null | Player identifier matching players.csv. For the ball entity, represents the nfl_id of the player in the given event_id. |
+| entity_type | str | Entity tracked in the frame: PLAYER or BALL. |
+| time | str | ISO 8601 timestamp for the optical tracking frame (sampled every 0.10s). |
+| drill_type | str | Broad drill category (FORTY_YARD_DASH, THREE_CONE_DRILL, SHORT_SHUTTLE, SKILL_DRILLS_WR, SKILL_DRILLS_DB, SKILL_DRILLS_OL, SKILL_DRILLS_DL, SKILL_DRILLS_TE). |
+| drill_name | str | Specific drill name (e.g. GAUNTLET_DRILL, RUN_THE_HOOP_DRILL, BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION, SLOT_STRIKE_ROUTE_LEFT, PASS_PRO_MIRROR_DRILL). |
+| attempt | int64 | Attempt number index for the prospect within the given drill. |
+| x | float64 | Player horizontal position along field length in yards (0-120). |
+| y | float64 | Player vertical position across field width in yards (0-53.33). |
+| s | float64 | Instantaneous player speed in yards per second. |
+| a | float64 | Instantaneous player acceleration in yards per second squared. |
+| dis | float64 | Distance traveled from the previous tracking frame, in yards. |
+| dir | float64 | Player motion direction angle in degrees (0-360). |
 
 ## player_career_successes.csv — File 4
 Cumulative career volume statistics, snap counts, and accolades earned by the 510 prospects during rookie and subsequent seasons.
